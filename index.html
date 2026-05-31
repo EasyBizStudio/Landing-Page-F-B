@@ -1,0 +1,435 @@
+<!DOCTYPE html>
+<html lang="id" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Template Landing Page Restoran & Cafe Premium">
+    <title>Savoria - Pengalaman Kuliner Premium</title>
+    
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <!-- Alpine.js Core & Intersect Plugin for Scroll Animations -->
+    <script defer src="https://cdn.jsdelivr.net/npm/@alpinejs/intersect@3.x.x/dist/cdn.min.js"></script>
+    <script defer src="https://cdn.jsdelivr.net/npm/alpinejs@3.x.x/dist/cdn.min.js"></script>
+    
+    <style>
+        /* Custom Scrollbar */
+        ::-webkit-scrollbar { width: 8px; }
+        ::-webkit-scrollbar-track { background: #f8fafc; }
+        ::-webkit-scrollbar-thumb { background: #fdba74; border-radius: 4px; }
+        ::-webkit-scrollbar-thumb:hover { background: #f97316; }
+        
+        /* Offset for fixed navbar anchor links */
+        section { scroll-margin-top: 80px; }
+
+        /* Custom animation utility */
+        [x-cloak] { display: none !important; }
+        .fade-in-up {
+            opacity: 0;
+            transform: translateY(20px);
+            transition: opacity 0.8s ease-out, transform 0.8s ease-out;
+        }
+        .fade-in-up.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+    </style>
+</head>
+<body class="bg-slate-50 text-slate-800 font-sans antialiased" x-data="{ mobileMenuOpen: false }">
+
+    <!-- NAVBAR -->
+    <nav class="bg-white/90 backdrop-blur-md sticky top-0 z-50 border-b border-slate-100 shadow-sm transition-all duration-300">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between h-20">
+                <!-- Logo -->
+                <div class="flex items-center space-x-3">
+                    <div class="bg-orange-600 text-white p-2.5 rounded-xl shadow-md shadow-orange-200 flex items-center justify-center">
+                        <i class="fas fa-utensils text-xl"></i>
+                    </div>
+                    <span class="font-bold text-xl tracking-tight text-slate-900">Savoria<span class="text-orange-600">.</span></span>
+                </div>
+                
+                <!-- Desktop Menu -->
+                <div class="hidden md:flex items-center space-x-8 font-medium text-slate-600 text-sm">
+                    <a href="#services" class="hover:text-orange-600 transition-colors py-2 border-b-2 border-transparent hover:border-orange-600">Layanan</a>
+                    <a href="#about" class="hover:text-orange-600 transition-colors py-2 border-b-2 border-transparent hover:border-orange-600">Kisah Kami</a>
+                    <a href="#gallery" class="hover:text-orange-600 transition-colors py-2 border-b-2 border-transparent hover:border-orange-600">Menu & Suasana</a>
+                    <a href="#testimonials" class="hover:text-orange-600 transition-colors py-2 border-b-2 border-transparent hover:border-orange-600">Ulasan</a>
+                    <a href="#faq" class="hover:text-orange-600 transition-colors py-2 border-b-2 border-transparent hover:border-orange-600">FAQ</a>
+                </div>
+
+                <!-- CTA -->
+                <div class="hidden md:flex items-center">
+                    <a href="https://wa.me/6281234567890?text=Halo%20Savoria,%20saya%20ingin%20reservasi%20meja..." target="_blank" class="bg-slate-900 hover:bg-orange-600 text-white px-5 py-2.5 rounded-xl transition-all duration-300 font-medium text-sm flex items-center space-x-2 shadow-sm group">
+                        <i class="fas fa-calendar-check text-lg group-hover:scale-110 transition-transform"></i>
+                        <span>Reservasi Meja</span>
+                    </a>
+                </div>
+
+                <!-- Mobile Menu Button -->
+                <div class="flex items-center md:hidden">
+                    <button @click="mobileMenuOpen = !mobileMenuOpen" aria-label="Toggle Menu" class="text-slate-600 hover:text-slate-900 focus:outline-none p-2 rounded-lg hover:bg-slate-50 transition-colors">
+                        <i class="fas" :class="mobileMenuOpen ? 'fa-times text-2xl' : 'fa-bars text-2xl'"></i>
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Mobile Menu Dropdown -->
+        <div x-show="mobileMenuOpen" x-collapse class="md:hidden bg-white border-b border-slate-100 px-4 pt-2 pb-6 space-y-2 shadow-lg absolute w-full">
+            <a href="#services" @click="mobileMenuOpen = false" class="block px-4 py-3 rounded-xl text-slate-600 hover:bg-orange-50 hover:text-orange-600 font-medium transition-all">Layanan</a>
+            <a href="#about" @click="mobileMenuOpen = false" class="block px-4 py-3 rounded-xl text-slate-600 hover:bg-orange-50 hover:text-orange-600 font-medium transition-all">Kisah Kami</a>
+            <a href="#gallery" @click="mobileMenuOpen = false" class="block px-4 py-3 rounded-xl text-slate-600 hover:bg-orange-50 hover:text-orange-600 font-medium transition-all">Menu & Suasana</a>
+            <a href="#testimonials" @click="mobileMenuOpen = false" class="block px-4 py-3 rounded-xl text-slate-600 hover:bg-orange-50 hover:text-orange-600 font-medium transition-all">Ulasan</a>
+            <a href="#faq" @click="mobileMenuOpen = false" class="block px-4 py-3 rounded-xl text-slate-600 hover:bg-orange-50 hover:text-orange-600 font-medium transition-all">FAQ</a>
+            <a href="https://wa.me/6281234567890?text=Halo%20Savoria,%20saya%20ingin%20reservasi%20meja..." target="_blank" class="w-full text-center bg-orange-600 hover:bg-orange-700 text-white block px-4 py-3.5 rounded-xl font-medium transition-all mt-4 shadow-md shadow-orange-200">
+                <i class="fas fa-calendar-check mr-2"></i> Reservasi Sekarang
+            </a>
+        </div>
+    </nav>
+
+    <!-- HERO SECTION -->
+    <header class="relative overflow-hidden bg-white pt-16 pb-20 lg:pt-24 lg:pb-28">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10" x-data="{ shown: false }" x-intersect.once="shown = true">
+            <div class="lg:grid lg:grid-cols-12 lg:gap-8 items-center fade-in-up" :class="shown ? 'visible' : ''">
+                <div class="sm:text-center md:max-w-2xl md:mx-auto lg:col-span-6 lg:text-left">
+                    <span class="inline-flex items-center px-3 py-1.5 rounded-full text-xs font-bold bg-orange-50 text-orange-700 uppercase tracking-wider mb-6 border border-orange-100">
+                        👨‍🍳 Rekomendasi Chef Bintang 5
+                    </span>
+                    <h1 class="text-4xl sm:text-5xl lg:text-6xl font-black text-slate-900 tracking-tight leading-tight mb-6">
+                        Cita Rasa Autentik, <br class="hidden lg:inline">
+                        <span class="text-orange-600">Momen Tak Terlupakan.</span>
+                    </h1>
+                    <p class="text-lg text-slate-500 mb-8 leading-relaxed max-w-xl mx-auto lg:mx-0">
+                        Manjakan lidah Anda dengan sajian kuliner premium yang diracik dari bahan-bahan segar pilihan untuk pengalaman bersantap yang sempurna.
+                    </p>
+                    <div class="flex flex-col sm:flex-row sm:justify-center lg:justify-start gap-4">
+                        <a href="#gallery" class="bg-orange-600 hover:bg-orange-700 text-white text-center px-8 py-4 rounded-xl font-medium shadow-lg shadow-orange-200 transition-all transform hover:-translate-y-1">
+                            Lihat Menu Kami
+                        </a>
+                        <a href="#contact" class="bg-slate-100 hover:bg-slate-200 text-slate-800 text-center px-8 py-4 rounded-xl font-medium transition-all">
+                            Lokasi & Kontak
+                        </a>
+                    </div>
+                </div>
+                <div class="mt-12 relative sm:max-w-lg sm:mx-auto lg:mt-0 lg:max-w-none lg:mx-0 lg:col-span-6">
+                    <div class="w-full rounded-2xl overflow-hidden shadow-2xl shadow-slate-200 border-4 border-white transform hover:scale-[1.02] transition-transform duration-500">
+                        <img class="w-full object-cover h-[400px] lg:h-[500px]" src="https://images.unsplash.com/photo-1514933651103-005eec06c04b?auto=format&fit=crop&w=800&q=80" alt="Restaurant Interior">
+                    </div>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- SERVICES SECTION -->
+    <section id="services" class="py-24 bg-slate-50">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8" x-data="{ shown: false }" x-intersect.once="shown = true">
+            <div class="text-center max-w-3xl mx-auto mb-16 fade-in-up" :class="shown ? 'visible' : ''">
+                <h2 class="text-3xl sm:text-4xl font-bold text-slate-900 tracking-tight">Pelayanan Terbaik Kami</h2>
+                <p class="text-lg text-slate-500 mt-4">Kami hadir untuk memenuhi segala kebutuhan kuliner dan acara spesial Anda.</p>
+            </div>
+            
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+                <!-- Service 1 -->
+                <div class="bg-white p-8 rounded-2xl shadow-sm hover:shadow-xl transition-all duration-300 border border-slate-100 group fade-in-up" style="transition-delay: 100ms;" :class="shown ? 'visible' : ''">
+                    <div class="w-14 h-14 bg-orange-50 text-orange-600 rounded-xl flex items-center justify-center text-2xl mb-6 group-hover:bg-orange-600 group-hover:text-white transition-colors duration-300">
+                        <i class="fas fa-concierge-bell"></i>
+                    </div>
+                    <h3 class="text-xl font-bold text-slate-900 mb-3">Dine-in & Reservasi</h3>
+                    <p class="text-slate-500 leading-relaxed text-sm">Nikmati suasana nyaman dan pelayanan ramah langsung di restoran kami. Cocok untuk makan malam keluarga maupun kencan.</p>
+                </div>
+                <!-- Service 2 -->
+                <div class="bg-white p-8 rounded-2xl shadow-sm hover:shadow-xl transition-all duration-300 border border-slate-100 group fade-in-up" style="transition-delay: 200ms;" :class="shown ? 'visible' : ''">
+                    <div class="w-14 h-14 bg-emerald-50 text-emerald-600 rounded-xl flex items-center justify-center text-2xl mb-6 group-hover:bg-emerald-600 group-hover:text-white transition-colors duration-300">
+                        <i class="fas fa-glass-cheers"></i>
+                    </div>
+                    <h3 class="text-xl font-bold text-slate-900 mb-3">Private Event & Katering</h3>
+                    <p class="text-slate-500 leading-relaxed text-sm">Percayakan hidangan lezat untuk momen pernikahan, ulang tahun, atau pertemuan bisnis Anda kepada tim katering kami.</p>
+                </div>
+                <!-- Service 3 -->
+                <div class="bg-white p-8 rounded-2xl shadow-sm hover:shadow-xl transition-all duration-300 border border-slate-100 group fade-in-up" style="transition-delay: 300ms;" :class="shown ? 'visible' : ''">
+                    <div class="w-14 h-14 bg-red-50 text-red-600 rounded-xl flex items-center justify-center text-2xl mb-6 group-hover:bg-red-500 group-hover:text-white transition-colors duration-300">
+                        <i class="fas fa-motorcycle"></i>
+                    </div>
+                    <h3 class="text-xl font-bold text-slate-900 mb-3">Delivery & Takeaway</h3>
+                    <p class="text-slate-500 leading-relaxed text-sm">Tidak sempat keluar? Kami siap mengantarkan hidangan favorit Anda langsung ke depan pintu rumah selagi hangat.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ABOUT SECTION -->
+    <section id="about" class="py-24 bg-white">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8" x-data="{ shown: false }" x-intersect.once.margin.-100px="shown = true">
+            <div class="lg:grid lg:grid-cols-12 lg:gap-16 items-center fade-in-up" :class="shown ? 'visible' : ''">
+                <div class="lg:col-span-6 mb-12 lg:mb-0 relative">
+                    <div class="absolute inset-0 bg-orange-100 transform translate-x-4 translate-y-4 rounded-3xl -z-10"></div>
+                    <img class="rounded-3xl shadow-lg w-full h-[450px] object-cover" src="https://images.unsplash.com/photo-1577219491135-ce391730fb2c?auto=format&fit=crop&w=800&q=80" alt="Master Chef">
+                </div>
+                <div class="lg:col-span-6">
+                    <h2 class="text-3xl font-bold text-slate-900 tracking-tight mb-6">Filosofi Dapur Kami</h2>
+                    <p class="text-lg text-slate-500 mb-8 leading-relaxed">
+                        Sejak 2015, Savoria telah berkomitmen untuk menyajikan hidangan yang tidak hanya mengenyangkan, tetapi juga bercerita. Kami percaya bahwa makanan enak berasal dari proses yang penuh cinta.
+                    </p>
+                    <div class="space-y-6">
+                        <div class="flex items-start space-x-4 bg-slate-50 p-4 rounded-2xl border border-slate-100">
+                            <div class="bg-white p-2 rounded-lg shadow-sm text-emerald-500"><i class="fas fa-leaf text-xl"></i></div>
+                            <div>
+                                <h4 class="font-bold text-slate-900">Bahan Segar Setiap Hari</h4>
+                                <p class="text-slate-500 text-sm mt-1">Sayuran, daging, dan rempah didatangkan langsung dari petani lokal terbaik setiap pagi.</p>
+                            </div>
+                        </div>
+                        <div class="flex items-start space-x-4 bg-slate-50 p-4 rounded-2xl border border-slate-100">
+                            <div class="bg-white p-2 rounded-lg shadow-sm text-orange-500"><i class="fas fa-award text-xl"></i></div>
+                            <div>
+                                <h4 class="font-bold text-slate-900">Koki Berpengalaman</h4>
+                                <p class="text-slate-500 text-sm mt-1">Hidangan Anda diracik oleh Executive Chef dengan pengalaman lebih dari 10 tahun di hotel internasional.</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- GALLERY SECTION -->
+    <section id="gallery" class="py-24 bg-slate-50" x-data="{ activeTab: 'all', shown: false }" x-intersect.once="shown = true">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 fade-in-up" :class="shown ? 'visible' : ''">
+            <div class="text-center max-w-3xl mx-auto mb-12">
+                <h2 class="text-3xl font-bold text-slate-900 tracking-tight">Eksplorasi Menu & Suasana</h2>
+                <p class="text-lg text-slate-500 mt-4">Intip sajian spesial dan kenyamanan tempat yang kami tawarkan.</p>
+            </div>
+            
+            <!-- Filter Tabs -->
+            <div class="flex justify-center space-x-2 md:space-x-4 mb-12 overflow-x-auto pb-4 px-2">
+                <button @click="activeTab = 'all'" :class="activeTab === 'all' ? 'bg-orange-600 text-white shadow-md' : 'bg-white text-slate-600 hover:bg-slate-100'" class="px-6 py-2.5 rounded-full text-sm font-semibold transition-all whitespace-nowrap border border-slate-200">Semua</button>
+                <button @click="activeTab = 'food'" :class="activeTab === 'food' ? 'bg-orange-600 text-white shadow-md' : 'bg-white text-slate-600 hover:bg-slate-100'" class="px-6 py-2.5 rounded-full text-sm font-semibold transition-all whitespace-nowrap border border-slate-200">Makanan</button>
+                <button @click="activeTab = 'drink'" :class="activeTab === 'drink' ? 'bg-orange-600 text-white shadow-md' : 'bg-white text-slate-600 hover:bg-slate-100'" class="px-6 py-2.5 rounded-full text-sm font-semibold transition-all whitespace-nowrap border border-slate-200">Minuman</button>
+                <button @click="activeTab = 'vibe'" :class="activeTab === 'vibe' ? 'bg-orange-600 text-white shadow-md' : 'bg-white text-slate-600 hover:bg-slate-100'" class="px-6 py-2.5 rounded-full text-sm font-semibold transition-all whitespace-nowrap border border-slate-200">Suasana Resto</button>
+            </div>
+
+            <!-- Image Grid -->
+            <div class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-8">
+                <!-- Item 1: Food -->
+                <div x-show="activeTab === 'all' || activeTab === 'food'" x-transition:enter="transition ease-out duration-300" x-transition:enter-start="opacity-0 scale-95" x-transition:enter-end="opacity-100 scale-100" class="group relative overflow-hidden rounded-2xl shadow-sm bg-white border border-slate-100 hover:shadow-xl transition-shadow cursor-pointer">
+                    <img class="w-full h-64 object-cover transform group-hover:scale-110 transition-transform duration-700" src="https://images.unsplash.com/photo-1544025162-8315ea07f1eb?auto=format&fit=crop&w=600&q=80" alt="Signature Steak">
+                    <div class="absolute inset-0 bg-gradient-to-t from-slate-900/90 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex flex-col justify-end p-6">
+                        <p class="font-bold text-white text-lg">Wagyu Beef Steak</p>
+                        <p class="text-orange-300 text-sm mt-1">Signature Menu</p>
+                    </div>
+                </div>
+                <!-- Item 2: Drink -->
+                <div x-show="activeTab === 'all' || activeTab === 'drink'" x-transition:enter="transition ease-out duration-300" x-transition:enter-start="opacity-0 scale-95" x-transition:enter-end="opacity-100 scale-100" class="group relative overflow-hidden rounded-2xl shadow-sm bg-white border border-slate-100 hover:shadow-xl transition-shadow cursor-pointer">
+                    <img class="w-full h-64 object-cover transform group-hover:scale-110 transition-transform duration-700" src="https://images.unsplash.com/photo-1551024709-8f23befc6f87?auto=format&fit=crop&w=600&q=80" alt="Refreshment Drink">
+                    <div class="absolute inset-0 bg-gradient-to-t from-slate-900/90 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex flex-col justify-end p-6">
+                        <p class="font-bold text-white text-lg">Tropical Mocktail</p>
+                        <p class="text-orange-300 text-sm mt-1">Minuman Segar</p>
+                    </div>
+                </div>
+                <!-- Item 3: Vibe -->
+                <div x-show="activeTab === 'all' || activeTab === 'vibe'" x-transition:enter="transition ease-out duration-300" x-transition:enter-start="opacity-0 scale-95" x-transition:enter-end="opacity-100 scale-100" class="group relative overflow-hidden rounded-2xl shadow-sm bg-white border border-slate-100 hover:shadow-xl transition-shadow cursor-pointer">
+                    <img class="w-full h-64 object-cover transform group-hover:scale-110 transition-transform duration-700" src="https://images.unsplash.com/photo-1550966871-3ed3cdb5ed0c?auto=format&fit=crop&w=600&q=80" alt="Restaurant Ambiance">
+                    <div class="absolute inset-0 bg-gradient-to-t from-slate-900/90 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex flex-col justify-end p-6">
+                        <p class="font-bold text-white text-lg">VIP Dining Area</p>
+                        <p class="text-orange-300 text-sm mt-1">Kenyamanan Ekstra</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- TESTIMONIALS SECTION -->
+    <section id="testimonials" class="py-24 bg-slate-900 relative overflow-hidden">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10" x-data="{ shown: false }" x-intersect.once="shown = true">
+            <div class="text-center max-w-3xl mx-auto mb-16 fade-in-up" :class="shown ? 'visible' : ''">
+                <h2 class="text-3xl font-bold text-white tracking-tight">Ulasan Pelanggan Setia</h2>
+                <p class="text-lg text-slate-400 mt-4">Apa kata mereka yang sudah merasakan langsung hidangan kami?</p>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
+                <!-- Testi 1 -->
+                <div class="bg-white/10 backdrop-blur-sm p-8 rounded-2xl border border-white/10 relative fade-in-up" style="transition-delay: 100ms;" :class="shown ? 'visible' : ''">
+                    <i class="fas fa-quote-left text-4xl text-orange-400/30 absolute top-6 right-8"></i>
+                    <div class="flex text-amber-400 space-x-1 mb-6"><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i></div>
+                    <p class="text-white leading-relaxed mb-8">"Steaknya luar biasa empuk dan bumbunya meresap sampai ke dalam! Suasananya juga sangat nyaman untuk makan malam bersama keluarga. Recommended!"</p>
+                    <div class="flex items-center space-x-4">
+                        <img src="https://ui-avatars.com/api/?name=Rina+S&background=ea580c&color=fff" alt="User" class="w-12 h-12 rounded-full border-2 border-orange-400">
+                        <div>
+                            <div class="font-bold text-white text-sm">Rina S.</div>
+                            <div class="text-orange-300 text-xs">Food Blogger</div>
+                        </div>
+                    </div>
+                </div>
+                <!-- Testi 2 -->
+                <div class="bg-white/10 backdrop-blur-sm p-8 rounded-2xl border border-white/10 relative fade-in-up" style="transition-delay: 200ms;" :class="shown ? 'visible' : ''">
+                    <i class="fas fa-quote-left text-4xl text-orange-400/30 absolute top-6 right-8"></i>
+                    <div class="flex text-amber-400 space-x-1 mb-6"><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star-half-alt"></i></div>
+                    <p class="text-white leading-relaxed mb-8">"Pelayanan stafnya sangat ramah. Saya pesan catering untuk acara kantor dan semua kolega memuji masakannya. Pasti akan pesan lagi."</p>
+                    <div class="flex items-center space-x-4">
+                        <img src="https://ui-avatars.com/api/?name=Bagas+P&background=10b981&color=fff" alt="User" class="w-12 h-12 rounded-full border-2 border-emerald-400">
+                        <div>
+                            <div class="font-bold text-white text-sm">Bagas P.</div>
+                            <div class="text-orange-300 text-xs">Pelanggan Setia</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- FAQ SECTION -->
+    <section id="faq" class="py-24 bg-slate-50">
+        <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8" x-data="{ activeFaq: null, shown: false }" x-intersect.once="shown = true">
+            <div class="text-center mb-16 fade-in-up" :class="shown ? 'visible' : ''">
+                <h2 class="text-3xl font-bold text-slate-900 tracking-tight">Pertanyaan yang Sering Diajukan</h2>
+                <p class="text-slate-500 mt-3">Info singkat untuk memudahkan kunjungan Anda.</p>
+            </div>
+
+            <div class="space-y-4 fade-in-up" style="transition-delay: 150ms;" :class="shown ? 'visible' : ''">
+                <!-- FAQ Item 1 -->
+                <div class="bg-white rounded-2xl border border-slate-200 overflow-hidden hover:border-orange-200 transition-colors">
+                    <button @click="activeFaq = (activeFaq === 1 ? null : 1)" class="w-full flex justify-between items-center px-8 py-6 font-bold text-left text-slate-900 focus:outline-none">
+                        <span>Apakah makanan di sini 100% Halal?</span>
+                        <div class="w-8 h-8 rounded-full bg-slate-50 flex items-center justify-center transition-colors" :class="activeFaq === 1 ? 'bg-orange-50 text-orange-600' : 'text-slate-400'">
+                            <i class="fas transition-transform duration-300" :class="activeFaq === 1 ? 'fa-minus' : 'fa-plus'"></i>
+                        </div>
+                    </button>
+                    <div x-show="activeFaq === 1" x-collapse class="px-8 pb-6 text-slate-500 leading-relaxed">
+                        Ya, seluruh hidangan di restoran kami menggunakan bahan-bahan bersertifikat Halal dan tidak menyajikan minuman beralkohol.
+                    </div>
+                </div>
+
+                <!-- FAQ Item 2 -->
+                <div class="bg-white rounded-2xl border border-slate-200 overflow-hidden hover:border-orange-200 transition-colors">
+                    <button @click="activeFaq = (activeFaq === 2 ? null : 2)" class="w-full flex justify-between items-center px-8 py-6 font-bold text-left text-slate-900 focus:outline-none">
+                        <span>Bagaimana cara melakukan reservasi untuk acara ulang tahun?</span>
+                        <div class="w-8 h-8 rounded-full bg-slate-50 flex items-center justify-center transition-colors" :class="activeFaq === 2 ? 'bg-orange-50 text-orange-600' : 'text-slate-400'">
+                            <i class="fas transition-transform duration-300" :class="activeFaq === 2 ? 'fa-minus' : 'fa-plus'"></i>
+                        </div>
+                    </button>
+                    <div x-show="activeFaq === 2" x-collapse class="px-8 pb-6 text-slate-500 leading-relaxed">
+                        Anda dapat menghubungi kami melalui tombol WhatsApp yang ada di atas, atau mengisi formulir kontak di bawah ini minimal H-3 sebelum acara berlangsung agar kami dapat menyiapkan dekorasi khusus.
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- CONTACT & MAPS SECTION -->
+    <section id="contact" class="py-24 bg-white border-t border-slate-100">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8" x-data="{ shown: false }" x-intersect.once="shown = true">
+            <div class="lg:grid lg:grid-cols-12 lg:gap-12 items-start fade-in-up" :class="shown ? 'visible' : ''">
+                
+                <!-- Contact Form Box -->
+                <div class="lg:col-span-5 bg-white p-8 sm:p-10 rounded-3xl border border-slate-200 shadow-xl shadow-slate-100/50 mb-10 lg:mb-0">
+                    <h3 class="text-2xl font-bold text-slate-900 mb-3">Formulir Reservasi & Pertanyaan</h3>
+                    <p class="text-sm text-slate-500 mb-8">Silakan isi formulir untuk pertanyaan terkait menu, katering, atau reservasi meja.</p>
+                    
+                    <form class="space-y-5" onsubmit="alert('Terima kasih! Reservasi/Pesan Anda telah kami terima.'); return false;">
+                        <div>
+                            <label class="block text-xs font-bold uppercase text-slate-500 mb-2 tracking-wide">Nama Lengkap</label>
+                            <input type="text" required class="w-full bg-slate-50 border border-slate-200 rounded-xl px-4 py-3.5 text-sm focus:outline-none focus:ring-2 focus:ring-orange-600/20 focus:border-orange-600 transition-all" placeholder="Masukkan nama Anda">
+                        </div>
+                        <div>
+                            <label class="block text-xs font-bold uppercase text-slate-500 mb-2 tracking-wide">Nomor Telepon/WA</label>
+                            <input type="tel" required class="w-full bg-slate-50 border border-slate-200 rounded-xl px-4 py-3.5 text-sm focus:outline-none focus:ring-2 focus:ring-orange-600/20 focus:border-orange-600 transition-all" placeholder="Contoh: 08123456789">
+                        </div>
+                        <div>
+                            <label class="block text-xs font-bold uppercase text-slate-500 mb-2 tracking-wide">Detail Kebutuhan</label>
+                            <textarea rows="4" required class="w-full bg-slate-50 border border-slate-200 rounded-xl px-4 py-3.5 text-sm focus:outline-none focus:ring-2 focus:ring-orange-600/20 focus:border-orange-600 transition-all resize-none" placeholder="Contoh: Booking meja untuk 4 orang besok malam pukul 19:00..."></textarea>
+                        </div>
+                        <button type="submit" class="w-full bg-orange-600 hover:bg-orange-700 text-white font-medium py-4 rounded-xl shadow-lg shadow-orange-200 transition-all transform hover:-translate-y-0.5">
+                            <i class="fas fa-paper-plane mr-2"></i> Kirim Pesan
+                        </button>
+                    </form>
+                </div>
+
+                <!-- Google Maps Embed Screen -->
+                <div class="lg:col-span-7 h-full flex flex-col">
+                    <div class="bg-slate-100 rounded-3xl overflow-hidden shadow-inner border border-slate-200 h-[350px] lg:h-[480px] w-full mb-6 relative group">
+                        <iframe class="w-full h-full border-0 grayscale hover:grayscale-0 transition-all duration-700" src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d126748.5634749323!2d107.57311645!3d-6.9034443!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x2e68e6398252477f%3A0x146a105a7e1e744b!2sBandung%2C%20Bandung%20City%2C%20West%20Java!5e0!3m2!1sen!2sid!4v1680000000000!5m2!1sen!2sid" allowfullscreen="" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>
+                    </div>
+                    
+                    <div class="bg-slate-900 text-white p-6 sm:p-8 rounded-3xl flex flex-col sm:flex-row justify-between items-start sm:items-center gap-6">
+                        <div class="flex items-start space-x-4">
+                            <div class="bg-white/10 p-3 rounded-full text-orange-400">
+                                <i class="fas fa-map-marker-alt text-xl"></i>
+                            </div>
+                            <div>
+                                <p class="text-xs text-slate-400 font-bold uppercase tracking-widest mb-1">Alamat Restoran</p>
+                                <p class="font-medium text-sm leading-relaxed">Jl. Kuliner Nusantara No. 88<br>Tangerang Selatan, Banten</p>
+                            </div>
+                        </div>
+                        <a href="https://maps.google.com" target="_blank" class="w-full sm:w-auto text-center bg-white/10 hover:bg-white/20 px-6 py-3 rounded-xl text-sm font-bold transition-all whitespace-nowrap">
+                            Lihat Rute <i class="fas fa-external-link-alt ml-2"></i>
+                        </a>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- PROFESSIONAL FOOTER -->
+    <footer class="bg-slate-950 pt-20 pb-10 border-t border-slate-900">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-12 mb-16">
+                <!-- Col 1 -->
+                <div>
+                    <div class="flex items-center space-x-3 mb-6">
+                        <div class="bg-orange-600 text-white p-2 rounded-lg flex items-center justify-center">
+                            <i class="fas fa-utensils"></i>
+                        </div>
+                        <span class="font-bold text-xl tracking-tight text-white">Savoria<span class="text-orange-500">.</span></span>
+                    </div>
+                    <p class="text-slate-400 text-sm leading-relaxed mb-6">
+                        Menyajikan hidangan autentik dengan bahan segar berkualitas setiap hari untuk menemani setiap momen spesial Anda.
+                    </p>
+                    <div class="flex space-x-4">
+                        <a href="#" class="w-10 h-10 rounded-full bg-white/5 flex items-center justify-center text-slate-400 hover:bg-orange-600 hover:text-white transition-all"><i class="fab fa-instagram"></i></a>
+                        <a href="#" class="w-10 h-10 rounded-full bg-white/5 flex items-center justify-center text-slate-400 hover:bg-orange-600 hover:text-white transition-all"><i class="fab fa-facebook-f"></i></a>
+                        <a href="#" class="w-10 h-10 rounded-full bg-white/5 flex items-center justify-center text-slate-400 hover:bg-orange-600 hover:text-white transition-all"><i class="fab fa-tiktok"></i></a>
+                    </div>
+                </div>
+                
+                <!-- Col 2 -->
+                <div>
+                    <h4 class="text-white font-bold mb-6 uppercase text-sm tracking-wider">Tautan Cepat</h4>
+                    <ul class="space-y-3 text-sm text-slate-400">
+                        <li><a href="#services" class="hover:text-orange-400 transition-colors">Dine-in & Katering</a></li>
+                        <li><a href="#gallery" class="hover:text-orange-400 transition-colors">Lihat Menu Lengkap</a></li>
+                        <li><a href="#testimonials" class="hover:text-orange-400 transition-colors">Ulasan Pelanggan</a></li>
+                        <li><a href="#contact" class="hover:text-orange-400 transition-colors">Reservasi Tempat</a></li>
+                    </ul>
+                </div>
+                
+                <!-- Col 3 -->
+                <div>
+                    <h4 class="text-white font-bold mb-6 uppercase text-sm tracking-wider">Kontak & Jam Buka</h4>
+                    <ul class="space-y-4 text-sm text-slate-400">
+                        <li class="flex items-start space-x-3">
+                            <i class="fas fa-clock mt-1 text-orange-500"></i>
+                            <span>Buka Setiap Hari<br>10:00 - 22:00 WIB</span>
+                        </li>
+                        <li class="flex items-start space-x-3">
+                            <i class="fas fa-phone-alt mt-1 text-orange-500"></i>
+                            <span>+62 812 3456 7890</span>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+            
+            <div class="border-t border-white/10 pt-8 flex flex-col md:flex-row justify-between items-center gap-4">
+                <p class="text-slate-500 text-sm">
+                    &copy; 2026 Savoria Resto. Hak Cipta Dilindungi.
+                </p>
+            </div>
+        </div>
+    </footer>
+
+</body>
+</html>
